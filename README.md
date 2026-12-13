@@ -20,8 +20,7 @@ I run ParaBank locally in Docker instead of relying on the public hosted environ
 - TypeScript
 - Docker and Docker Compose
 - GitHub Actions
-- Node.js 20 in CI
-- Developed locally on Node.js 22
+- Node.js 22 (CI and local, set by .nvmrc)
 
 ## Project structure
 
@@ -40,7 +39,7 @@ I run ParaBank locally in Docker instead of relying on the public hosted environ
 
 ### Prerequisites
 
-- Node.js (CI uses 20; local development is on 22)
+- Node.js 22 (see .nvmrc)
 - Docker
 
 ### 1. Start ParaBank
@@ -118,7 +117,7 @@ The workflow runs on pull requests and on pushes to `main`. The job:
 
 1. Runs on an Ubuntu 26.04 runner
 2. Starts ParaBank as a Docker service container
-3. Sets up Node.js 20
+3. Sets up Node.js from .nvmrc
 4. Installs dependencies with `npm ci`
 5. Installs Chromium and its system dependencies
 6. Runs `scripts/wait-for-parabank.sh`
