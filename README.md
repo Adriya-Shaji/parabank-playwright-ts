@@ -1,8 +1,10 @@
 # ParaBank Playwright TypeScript Framework
 
+[![Playwright tests](https://github.com/Adriya-Shaji/parabank-playwright-ts/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/Adriya-Shaji/parabank-playwright-ts/actions/workflows/playwright.yml)
+
 ## Overview
 
-This is a personal SDET portfolio project built with Playwright and TypeScript to automate selected ParaBank UI tests in a local Docker environment.
+This is a personal SDET portfolio project built with Playwright and TypeScript. It automates selected ParaBank UI and API tests against ParaBank running in Docker, both locally and in CI.
 
 The repository includes page objects, reusable Playwright fixtures, a ParaBank readiness script and GitHub Actions CI. It is a personal project and is not based on client code.
 
