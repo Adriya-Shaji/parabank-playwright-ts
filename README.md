@@ -196,7 +196,7 @@ The transfer API declares `application/json` but returns an unquoted plain-text 
 
 The create-account response reported `balance: 0`, although the stored balance was $100 after the opening deposit. The reason for the response value is unverified.
 
-API error behaviour has not been verified.
+API error behaviour is verified only for login, customer lookup and transfers. Other endpoints' error responses are untested.
 
 ### OpenAPI specification mismatch
 
