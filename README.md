@@ -2,6 +2,10 @@
 
 [![Playwright tests](https://github.com/Adriya-Shaji/parabank-playwright-ts/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/Adriya-Shaji/parabank-playwright-ts/actions/workflows/playwright.yml)
 
+**Latest test report (main):** https://adriya-shaji.github.io/parabank-playwright-ts/
+
+The report is published from `main` only. ParaBank is a public demo with fake data, so the report is public. In a regulated environment I would keep reports and traces internal, because they can capture customer data and session tokens.
+
 ## Overview
 
 This is a personal SDET portfolio project built with Playwright and TypeScript. It automates selected ParaBank UI and API tests against ParaBank running in Docker, both locally and in CI.
@@ -124,6 +128,7 @@ The workflow runs on pull requests and on pushes to `main`. The job:
 7. Runs the Playwright suite
 8. Uploads the HTML report with `if: always()`, so it is kept when tests fail
 9. Prints the ParaBank container logs if the job fails
+10. On pushes to `main`, a separate `deploy` job publishes the HTML report to GitHub Pages, including runs where tests fail
 
 For local runs, ParaBank is started with Docker Compose. In GitHub Actions, ParaBank runs as a service container defined directly in the workflow. Both use the same untagged `parasoft/parabank` image.
 
@@ -131,7 +136,7 @@ For local runs, ParaBank is started with Docker Compose. In GitHub Actions, Para
 
 Traces are recorded with `trace: 'on-first-retry'`. CI retries failing tests up to twice, so a trace is recorded on the first retry of a failing test. Locally, retries are set to 0, so no trace is recorded by default.
 
-To debug a CI failure, download the `playwright-report` artifact from the run, open it with `npx playwright show-report <folder>`, and open the trace on the failed test.
+To debug a failure on `main`, open the published report and open the trace on the failed test. For pull request runs, download the `playwright-report` artifact, open it with `npx playwright show-report <folder>`, and open the trace there.
 
 To record traces locally:
 
