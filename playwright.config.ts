@@ -36,6 +36,7 @@ export default defineConfig({
     baseURL: 'http://localhost:8080/parabank/',
     screenshot: 'only-on-failure',
     trace: 'on-first-retry',
+    video: 'retain-on-failure',
   },
 
   /* Configure projects for major browsers */

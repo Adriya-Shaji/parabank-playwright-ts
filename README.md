@@ -139,7 +139,7 @@ To record traces locally:
 npx playwright test --trace on
 ```
 
-Screenshots are captured on failure. Traces are recorded on the first retry in CI. Video recording is off.
+Screenshots are captured on failure. Traces are recorded on the first retry in CI. Videos are kept only for failed tests.
 
 ## Debugging the first CI failure
 
